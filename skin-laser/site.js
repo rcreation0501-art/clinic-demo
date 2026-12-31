@@ -12,7 +12,7 @@
     ['skin', 'Acne marks and scars', 'Microneedling and laser care', '1761819920857-7edc5e808fd3', '50% 50%'],
     ['skin', 'Pigmentation', 'Melasma, freckles and dull skin', '1713085085470-fba013d67e65', '65% 50%'],
     ['hair', 'Hair loss and transplant', 'PRP, transplant and hair patch', '1785860420936-b4f8bb4de5e1', '50% 42%'],
-    ['face', 'Anti-ageing care', 'Fine lines, fillers and face lifting', '1785861485926-93a13556d656', '50% 45%'],
+    ['face', 'Anti-ageing care', 'Fine lines, fillers and face lifting', '1785861485926-93a13556d656', '85% 45%'],
     ['laser', 'Tattoo and mole removal', 'Checked by the doctor first', '1598300195998-364bf445842c', '55% 50%', 1],
     ['face', 'Permanent makeup', 'Brows and lips', '1785860945533-918a531bcdeb', '45% 50%'],
     ['skin', 'Red light care', 'After a session or on its own', '1798437713031-31332f1642c2', '45% 50%', 1],
@@ -26,6 +26,30 @@
   };
   $('chips').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) { kind = b.dataset.k; treat(); $('chips').querySelector('[aria-pressed=true]').focus(); } };
   treat();
+
+  /* top section: photo, heading and booking button move through the treatments */
+  const H = [
+    ['Laser hair reduction'],
+    ['Acne marks and scars', 'Acne marks and scars, cared for in steps', 'See the doctor first, then get the dates of every session together.'],
+    ['Pigmentation', 'Pigmentation care planned for your skin', 'Melasma, freckles or dull skin. Pick a time and show it to the doctor.'],
+    ['Hair check-up', 'Losing hair? Start with the cause', 'Book a hair check first. PRP or transplant is decided after that.'],
+    ['Permanent makeup', 'Permanent makeup for brows and lips', 'Talk about the shape and shade first, then pick your day.'],
+    ['Red light care', 'Red light care, on its own or after a session', 'Choose a day that suits you and get a reminder before it.', '1761819921158-c3fa28f39bf0', '55% 40%'],
+  ].map((s) => ({ name: s[0], head: s[1], sub: s[2], t: T.find((t) => t[1] === s[0]), pic: s[3], pos: s[4] }));
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = 0, asked = 0, miss = 0, held = still;
+  H.forEach((s, i) => { if (i) { [['hh', s.head], ['hp', s.sub]].forEach(([id, x]) => { const e = document.createElement('span'); e.textContent = x; $(id).append(e); }); } else s.img = $('hf').querySelector('img'); });
+  $('hs').innerHTML = H.map((s, i) => `<button type="button" data-s="${i}" aria-label="${s.name}" aria-pressed="${!i}"></button>`).join('');
+  const photo = (i) => { const s = H[i]; if (!s.img) { s.img = new Image(); s.img.alt = s.name; s.img.style.objectPosition = s.pos || s.t[4]; s.img.src = 'https://images.unsplash.com/photo-' + (s.pic || s.t[3]) + '?w=' + (innerWidth < 760 ? 900 : 1400) + '&q=78&auto=format'; $('hf').prepend(s.img); } return s.img.decode(); };
+  const slide = async (i) => {
+    const mine = ++asked; try { await photo(i); } catch { if (H[i].img) { H[i].img.remove(); H[i].img = null; } miss++; return; }
+    if (mine !== asked) return; at = i; miss = 0;
+    H.forEach((s, k) => { s.img?.classList.toggle('on', k === i); $('hh').children[k].classList.toggle('on', k === i); $('hp').children[k].classList.toggle('on', k === i); $('hs').children[k].setAttribute('aria-pressed', k === i); });
+    $('hn').textContent = H[i].name; $('hb').dataset.chat = i ? H[i].name : ''; photo((i + 1) % H.length).catch(() => {});
+  };
+  const label = () => { $('hold').textContent = held ? 'Play' : 'Pause'; }; label();
+  $('hold').onclick = () => { held = !held; label(); if (!held) slide((at + 1) % H.length); };
+  $('hs').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) { held = true; label(); slide(+b.dataset.s); } };
+  setInterval(() => { if (held || document.hidden || document.querySelector('dialog[open]') || $('hf').closest('.hero').getBoundingClientRect().bottom < 80) return; slide((at + 1 + miss) % H.length); }, 5000);
 
   let weeks = 5;
   const dates = () => {
