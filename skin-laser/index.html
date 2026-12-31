@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Skin, laser and hair clinic</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Sample website for a skin, laser and hair clinic, with visit booking by chat.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@87.5,600;87.5,700;87.5,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--blue:#17377f;--deep:#0f2659;--ink:#141a2a;--soft:#535c72;--line:#d3d9e6;--sun:#ffd35c;--red:#c93a22;--pale:#eef1f8}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}img{display:block;max-width:100%}
+h1,h2,.brand{font-family:"Anek Latin","Hind Siliguri",sans-serif;font-stretch:87.5%;font-weight:800;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(42px,5.8vw,80px)}h2{font-size:clamp(33px,4.2vw,54px)}h3{font-size:20px;line-height:1.25}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}[hidden]{display:none!important}
+.w{max-width:1280px;margin:auto;padding-inline:max(4vw,16px)}.band{padding-block:clamp(52px,6.5vw,96px)}
+.btn{border:0;border-radius:6px;background:var(--blue);color:#fff;font-weight:700;padding:11px 22px;min-height:50px}.btn:hover{background:var(--deep)}
+.btn.sun{background:var(--sun);color:var(--ink)}.btn.sun:hover{background:#ffe08a}.btn.line{background:none;box-shadow:inset 0 0 0 2px #fff}.btn.line:hover{background:#fff;color:var(--deep)}
+.note{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:6px 16px}
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}.nav .w{display:flex;align-items:center;gap:28px;height:68px}
+.brand{font-size:27px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;color:var(--blue)}.nav a{color:inherit;text-decoration:none;font-weight:600}.nav a:hover{color:var(--red)}.nav .btn{min-height:46px;padding:8px 18px;white-space:nowrap}
+.hero{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(760px,calc(100svh - 101px))}
+.words{padding:48px 5vw 48px max(4vw,calc((100vw - 1280px)/2 + 4vw));align-self:center}.words p{font-size:20px;margin:20px 0 28px;max-width:38ch;color:#dfe6f8}.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero figure{margin:0;position:relative}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.facts{background:var(--sun)}.facts .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:22px}.facts b{display:block;font-size:19px;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 24px}.chips button{border:1.5px solid #8a94ab;background:#fff;border-radius:6px;padding:8px 18px;min-height:46px;font-weight:600}.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.treat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:310px;gap:12px}.treat button{border:0;padding:0;background:var(--deep);position:relative;overflow:hidden;border-radius:8px;text-align:left;color:#fff}.treat.all button.big{grid-column:span 2}
+.treat img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.treat button:hover img{transform:scale(1.04)}.treat span{position:absolute;inset:auto 0 0;padding:80px 18px 16px;background:linear-gradient(#0a183b00,#0a183be8 62%)}.treat b{display:block;font-size:21px;line-height:1.2}.treat small{display:block;font-size:15px;line-height:1.35;margin-top:4px;color:#e2e8f7}.treat em{display:inline-block;font-style:normal;font-weight:700;font-size:15px;color:var(--sun);margin-top:6px}
+.plan{position:relative;background:#3a0508;color:#fff;overflow:hidden}.plan>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}.plan::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#33060af5 0,#33060ae0 38%,#33060a00 74%)}.plan .w{position:relative;z-index:2}.plan .in{max-width:560px}.plan p{margin-top:14px;font-size:18px}
+.gap{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}.gap button{border:2px solid #ffffff80;background:#33060a80;border-radius:6px;padding:8px 16px;min-height:46px;font-weight:600}.gap button[aria-pressed=true]{background:#fff;border-color:#fff;color:#4a0a0e}
+.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-bottom:20px}.dates li{border-top:1px solid #ffffff4d;padding:10px 0;display:flex;justify-content:space-between;gap:12px}.dates b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.book{background:var(--blue);color:#fff}.book .lead{max-width:60ch;margin-top:12px;font-size:18px}.lang{display:flex;gap:8px;margin-top:20px}.lang button{border:2px solid #b9c6ea;background:none;border-radius:6px;min-height:46px;padding:6px 18px;font-weight:600}.lang button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.book iframe{display:block;width:100%;height:860px;border:0;margin-top:8px;color-scheme:light}
+.end .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,80px);align-items:start}.room{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 75%;border-radius:8px;margin-top:24px}
+.end p{margin-top:12px}.end a{color:var(--blue);font-weight:600}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:48px}details p{margin:0;padding-bottom:16px;color:var(--soft)}h2+details{margin-top:14px}
+footer{background:var(--deep);color:#fff;padding-block:32px}footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}footer .brand{color:#fff}footer p{font-size:15px;color:#d5def5}
+.pop{border:0;border-radius:12px;padding:0;width:min(1180px,calc(100vw - 32px));height:min(860px,calc(100dvh - 32px));background:var(--blue);color:#fff;overflow:hidden}.pop[open]{display:flex;flex-direction:column}.pop::backdrop{background:#0a1228b8}.pbar{display:flex;align-items:center;gap:12px;padding:10px 16px}.pbar strong{flex:1;font-size:18px;line-height:1.3}.pbar button{border:2px solid #fff;background:none;border-radius:6px;min-height:44px;padding:4px 18px;font-weight:600}.pop iframe{flex:1;width:100%;border:0;color-scheme:light}
+@media(max-width:1000px){.nav a{display:none}.treat{grid-template-columns:repeat(2,minmax(0,1fr))}.end .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.words{padding:32px 16px 28px}.words p{font-size:18px;margin:14px 0 20px}.hero figure{aspect-ratio:1/1}.facts .w{grid-template-columns:minmax(0,1fr);gap:12px}.treat{grid-auto-rows:250px;gap:10px}.treat b{font-size:17px}.treat small{display:none}.treat span{padding:60px 12px 12px}
+.plan{padding-top:0;display:flex;flex-direction:column}.plan::before{display:none}.plan>img{position:static;height:auto;aspect-ratio:3/2}.plan .w{width:100%;padding-top:28px}.dates{grid-template-columns:minmax(0,1fr)}.brand{font-size:22px}.nav .w{gap:12px;height:62px}.pop{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0}.book iframe{height:900px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p class="note">Sample website made by Sandip Burnwal. It is not the clinic's own website. People and photos are samples.</p>
+<header class="nav"><div class="w"><span class="brand" data-name></span><a href="#treatments">Treatments</a><a href="#sessions">Laser sessions</a><a href="#book">Booking</a><a href="#visit">Visit us</a><button class="btn" data-chat="">Book a visit</button></div></header>
+<main>
+<section class="hero"><div class="words"><h1>Book your skin, laser or hair visit tonight</h1><p>Choose the treatment, the day and the time from your phone, even when the clinic is closed.</p><div class="acts"><button class="btn sun" data-chat="">Book a visit</button><button class="btn line" data-go="treatments">See treatments</button></div></div><figure><img src="https://images.unsplash.com/photo-1785861775561-c6db7da314a0?w=1400&q=80&auto=format" alt="Laser hair reduction on the chin, with both people wearing safety glasses" fetchpriority="high"></figure></section>
+<section class="facts"><div class="w"><div><b id="hours"></b><span id="hours2"></span></div><div><b>Doctor sees you first</b>Before any laser or needle treatment</div><div><b>Reminder before each session</b>Reply to change the day</div></div></section>
+<section class="band" id="treatments"><div class="w"><h2>What would you like help with?</h2><div class="chips" id="chips" role="group" aria-label="Show treatments"></div><div class="treat all" id="treat"></div></div></section>
+<section class="band plan" id="sessions"><img src="https://images.unsplash.com/photo-1761819921158-c3fa28f39bf0?w=1900&q=78&auto=format" alt="Person resting in a treatment chair under a red light panel" loading="lazy"><div class="w"><div class="in"><h2>All your sessions, planned from day one</h2><p>Laser care usually needs more than one visit. See the dates together, and get a reminder before each one.</p><div class="gap" id="gap" role="group" aria-label="Gap between sessions"></div><ol class="dates" id="dates"></ol><button class="btn sun" data-chat="Laser session">Book the first session</button><p style="font-size:15px">Example dates. The doctor decides how many sessions you need and the gap between them.</p></div></div></section>
+<section class="band book" id="book"><div class="w"><h2>Book by chat, and see what the clinic sees</h2><p class="lead">Be the patient on the phone. The booking appears on the clinic's screen at the same moment, with the doctor's list and reminders.</p><div class="lang" id="lang" role="group" aria-label="Chat language"></div><div id="panel"></div></div></section>
+<section class="band end" id="visit"><div class="w"><div><h2>Visit the clinic</h2><p id="addr"></p><p id="map"></p><img class="room" src="https://images.unsplash.com/photo-1762625570087-6d98fca29531?w=900&q=78&auto=format" alt="Bright waiting room with black chairs and a small tree" loading="lazy"></div><div><h2>Before you come</h2>
+<details open><summary>Do I meet the doctor before a laser session?</summary><p>Yes. The doctor checks your skin first and tells you if laser is right for you.</p></details>
+<details><summary>What should I tell the doctor?</summary><p>Any medicines, allergies, pregnancy, recent sun exposure and treatments you have already had.</p></details>
+<details><summary>What if I cannot come that day?</summary><p>Reply to the reminder and choose another day. The slot opens for someone else.</p></details>
+<details><summary>Can I ask a question at night?</summary><p>Yes. The chat can book your visit any time. For anything urgent, please call or go to a hospital.</p></details>
+<p><button class="btn" data-chat="">Book a visit</button></p></div></div></section>
+</main>
+<footer><div class="w"><div><span class="brand" data-name></span><p>Sample website by Sandip Burnwal. No real patient is shown and nothing is sent. Photos: Unsplash.</p></div><button class="btn sun" data-chat="">Book a visit</button></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
