@@ -40,15 +40,22 @@
   H.forEach((s, i) => { if (i) { [['hh', s.head], ['hp', s.sub]].forEach(([id, x]) => { const e = document.createElement('span'); e.textContent = x; $(id).append(e); }); } else s.img = $('hf').querySelector('img'); });
   $('hs').innerHTML = H.map((s, i) => `<button type="button" data-s="${i}" aria-label="${s.name}" aria-pressed="${!i}"></button>`).join('');
   const photo = (i) => { const s = H[i]; if (!s.img) { s.img = new Image(); s.img.alt = s.name; s.img.style.objectPosition = s.pos || s.t[4]; s.img.src = 'https://images.unsplash.com/photo-' + (s.pic || s.t[3]) + '?w=' + (innerWidth < 760 ? 900 : 1400) + '&q=78&auto=format'; $('hf').prepend(s.img); } return s.img.decode(); };
-  const slide = async (i) => {
+  let runs = [];
+  const move = (e, from, to) => { if (e && !still) runs.push(e.animate([{ transform: `translateX(${from}px)`, visibility: 'visible' }, { transform: `translateX(${to}px)`, visibility: 'visible' }], { duration: 1100, easing: 'cubic-bezier(.6,0,.2,1)' })); };
+  const slide = async (i, way = 1) => {
     const mine = ++asked; try { await photo(i); } catch { if (H[i].img) { H[i].img.remove(); H[i].img = null; } miss++; return; }
-    if (mine !== asked) return; at = i; miss = 0;
+    if (mine !== asked) return; const old = at; at = i; miss = 0; if (old === i) return;
+    runs.forEach((a) => a.cancel()); runs = [];
     H.forEach((s, k) => { s.img?.classList.toggle('on', k === i); $('hh').children[k].classList.toggle('on', k === i); $('hp').children[k].classList.toggle('on', k === i); $('hs').children[k].setAttribute('aria-pressed', k === i); });
     $('hn').textContent = H[i].name; $('hb').dataset.chat = i ? H[i].name : ''; photo((i + 1) % H.length).catch(() => {});
+    const pw = $('hf').offsetWidth * way, tw = $('hh').parentElement.offsetWidth * way;
+    move(H[old].img, 0, -pw); move(H[i].img, pw, 0); ['hh', 'hp'].forEach((id) => { move($(id).children[old], 0, -tw); move($(id).children[i], tw, 0); });
   };
   const label = () => { $('hold').textContent = held ? 'Play' : 'Pause'; }; label();
   $('hold').onclick = () => { held = !held; label(); if (!held) slide((at + 1) % H.length); };
-  $('hs').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) { held = true; label(); slide(+b.dataset.s); } };
+  $('hs').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) { held = true; label(); const i = +b.dataset.s; slide(i, i < at ? -1 : 1); } };
+  let x0 = null; $('hf').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  $('hf').addEventListener('touchend', (e) => { const d = e.changedTouches[0].clientX - x0; if (x0 === null || Math.abs(d) < 45) return; x0 = null; held = true; label(); const way = d < 0 ? 1 : -1; slide((at + way + H.length) % H.length, way); });
   setInterval(() => { if (held || document.hidden || document.querySelector('dialog[open]') || $('hf').closest('.hero').getBoundingClientRect().bottom < 80) return; slide((at + 1 + miss) % H.length); }, 5000);
 
   let weeks = 5;

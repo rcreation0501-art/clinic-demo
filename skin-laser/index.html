@@ -25,12 +25,11 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .hero{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(760px,calc(100svh - 101px))}
 .words{padding:48px 5vw 48px max(4vw,calc((100vw - 1280px)/2 + 4vw));align-self:center}.words p{font-size:20px;margin:20px 0 28px;max-width:38ch;color:#dfe6f8}.acts{display:flex;flex-wrap:wrap;gap:12px}
 .hero figure{margin:0;position:relative}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.swap{display:grid}h1.swap{align-items:end}.swap>span{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.swap>.on{opacity:1;visibility:visible}
-.hero figure{overflow:hidden;background:var(--deep)}.hero figure img{opacity:0;transition:opacity .9s}.hero figure img.on{opacity:1}
+.swap{display:grid}h1.swap{align-items:end}.words{overflow:hidden}.swap>span{grid-area:1/1;visibility:hidden}.swap>.on{visibility:visible}
+.hero figure{overflow:hidden;background:var(--deep);touch-action:pan-y}.hero figure img{visibility:hidden}.hero figure img.on{visibility:visible}.show{z-index:1}
 .show{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0f2659eb;color:#fff}.show b{flex:1;min-width:0;font-size:17px;line-height:1.25}
 .show div{display:flex}.show button{appearance:none;background:none;border:0;color:#fff;font:inherit;cursor:pointer;min-height:44px}.show [data-s]{width:30px;padding:0 3px}.show [data-s]::before{content:"";display:block;height:4px;border-radius:2px;background:#ffffff70}.show [aria-pressed=true]::before{background:var(--sun)}.show #hold{padding:0 6px;font-weight:600;min-width:58px}.show button:focus-visible{outline:3px solid var(--sun);outline-offset:-2px}
 @media(max-width:1000px){.show{flex-wrap:wrap;gap:0 12px;padding:10px 16px 2px}.show b{flex:0 0 100%}.show div{flex:1}.show [data-s]{flex:1;width:auto}}
-@media(prefers-reduced-motion:reduce){.swap>span,.hero figure img{transition:none}}
 .facts{background:var(--sun)}.facts .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:22px}.facts b{display:block;font-size:19px;line-height:1.3}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 24px}.chips button{border:1.5px solid #8a94ab;background:#fff;border-radius:6px;padding:8px 18px;min-height:46px;font-weight:600}.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .treat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:310px;gap:12px}.treat button{border:0;padding:0;background:var(--deep);position:relative;overflow:hidden;border-radius:8px;text-align:left;color:#fff}.treat.all button.big{grid-column:span 2}
@@ -67,6 +66,6 @@ footer{background:var(--deep);color:#fff;padding-block:32px}footer .w{display:fl
 <p><button class="btn" data-chat="">Book a visit</button></p></div></div></section>
 </main>
 <footer><div class="w"><div><span class="brand" data-name></span><p>Sample website by Sandip Burnwal. No real patient is shown and nothing is sent. Photos: Unsplash.</p></div><button class="btn sun" data-chat="">Book a visit</button></div></footer>
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 </body>
 </html>
