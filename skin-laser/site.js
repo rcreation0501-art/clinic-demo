@@ -41,7 +41,7 @@
   $('hs').innerHTML = H.map((s, i) => `<button type="button" data-s="${i}" aria-label="${s.name}" aria-pressed="${!i}"></button>`).join('');
   const photo = (i) => { const s = H[i]; if (!s.img) { s.img = new Image(); s.img.alt = s.name; s.img.style.objectPosition = s.pos || s.t[4]; s.img.src = 'https://images.unsplash.com/photo-' + (s.pic || s.t[3]) + '?w=' + (innerWidth < 760 ? 900 : 1400) + '&q=78&auto=format'; $('hf').prepend(s.img); } return s.img.decode(); };
   let runs = [];
-  const move = (e, from, to) => { if (e && !still) runs.push(e.animate([{ transform: `translateX(${from}px)`, visibility: 'visible' }, { transform: `translateX(${to}px)`, visibility: 'visible' }], { duration: 1100, easing: 'cubic-bezier(.6,0,.2,1)' })); };
+  const move = (e, from, to) => { if (e && !still) runs.push(e.animate([{ transform: `translateX(${from}px)`, visibility: 'visible' }, { transform: `translateX(${to}px)`, visibility: 'visible' }], { duration: 750, easing: 'cubic-bezier(.6,0,.2,1)' })); };
   const slide = async (i, way = 1) => {
     const mine = ++asked; try { await photo(i); } catch { if (H[i].img) { H[i].img.remove(); H[i].img = null; } miss++; return; }
     if (mine !== asked) return; const old = at; at = i; miss = 0; if (old === i) return;
@@ -56,7 +56,9 @@
   $('hs').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) { held = true; label(); const i = +b.dataset.s; slide(i, i < at ? -1 : 1); } };
   let x0 = null; $('hf').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   $('hf').addEventListener('touchend', (e) => { const d = e.changedTouches[0].clientX - x0; if (x0 === null || Math.abs(d) < 45) return; x0 = null; held = true; label(); const way = d < 0 ? 1 : -1; slide((at + way + H.length) % H.length, way); });
-  setInterval(() => { if (held || document.hidden || document.querySelector('dialog[open]') || $('hf').closest('.hero').getBoundingClientRect().bottom < 80) return; slide((at + 1 + miss) % H.length); }, 5000);
+  const tick = async () => { if (!(held || document.hidden || document.querySelector('dialog[open]') || $('hf').closest('.hero').getBoundingClientRect().bottom < 80)) await slide((at + 1 + miss) % H.length); setTimeout(tick, 3000); };
+  setTimeout(tick, 2000);
+  if (!still) addEventListener("load", async () => { for (let i = 1; i < H.length; i++) await photo(i).catch(() => {}); });
 
   let weeks = 5;
   const dates = () => {
