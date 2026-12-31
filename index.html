@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Clinic day demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Hind:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--blue:#17377f;--deep:#0f2659;--ink:#141a2a;--soft:#535c72;--line:#d3d9e6;--red:#c93a22;--sun:#ffd35c;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Hind Siliguri",Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
+[hidden]{display:none!important}
+.in{max-width:1200px;margin:0 auto;padding:0 max(16px,3vw)}
+.top{background:var(--blue);color:#fff;padding:22px 0 150px}
+.head{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:end}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.08;font-weight:700;overflow-wrap:anywhere}
+.head p{font-size:17px;max-width:52ch;margin-top:6px}.head .tag{font-size:14px;color:#d5def5;max-width:62ch}
+.set summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.set form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-bottom:6px;max-width:620px}
+.set label{font-size:14px}.set input,.set select{display:block;width:100%;height:44px;border:0;border-radius:6px;background:#fff;color:var(--ink);padding:0 10px;font-size:16px}
+.body{margin-top:-126px}
+.time{display:flex;gap:16px;align-items:center;background:var(--sun);border-radius:8px;padding:10px 10px 10px 18px;margin-bottom:18px}
+.time p{flex:1}.time b{display:block;font-size:19px;line-height:1.25}.time span{font-size:15px}
+.time button,.go{border:0;border-radius:6px;background:var(--ink);color:#fff;font-weight:600;padding:11px 18px;min-height:46px}
+.two{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;align-items:stretch}
+.tabs{display:none}
+.phone{height:620px;border:8px solid var(--ink);border-radius:32px;overflow:hidden;display:flex;flex-direction:column;background:#e9ecf4}
+.ph{background:var(--deep);color:#fff;padding:12px 16px}.ph b{display:block;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph span{font-size:13px}
+.ph{display:flex;gap:12px;align-items:center;justify-content:space-between}.ph div{min-width:0}.ph button{flex:none;border:1.5px solid #b9c6ea;background:none;color:#fff;border-radius:6px;padding:6px 12px;min-height:44px;font-size:15px;font-weight:600}
+.wk{flex:1 0 100%;display:flex;gap:6px}.wk button{flex:1;border-radius:6px!important;padding:8px 6px!important}.wk button[aria-pressed=true]{background:var(--blue);color:#fff}.q button:disabled{border-color:#b7bfd0;color:#5b6478;background:#e3e7f0;text-decoration:none}.q.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.q.dates>button{padding:8px 6px}.wk{grid-column:1/-1}
+dialog{border:0;border-radius:12px;padding:0;width:min(420px,calc(100vw - 32px));margin:auto;color:var(--ink)}dialog::backdrop{background:rgba(10,18,40,.6)}
+#bform{padding:20px;display:grid;gap:12px}#bform h2{font-size:21px;line-height:1.3;margin:0}#bform label{display:grid;gap:4px;font-size:15px;font-weight:600}#bform label[hidden]{display:none}
+#bform input:not([type=checkbox]),#bform select{width:100%;height:46px;border:1.5px solid #8a94ab;border-radius:6px;padding:0 10px;font:inherit;font-size:16px;font-weight:400;background:#fff;color:var(--ink)}
+#bform .ck{display:flex;align-items:center;gap:10px;font-weight:400;min-height:32px}#bform .ck input{width:20px;height:20px}#bsum{background:#eef1f8;border-radius:8px;padding:10px 14px;font-weight:600;margin:0}
+#bform small{font-size:14px;font-weight:400;color:var(--soft)}#bform div{display:flex;gap:10px}#bform .duo label{flex:1 1 0;min-width:0}#bform .duo label:first-child{flex-grow:1.5}#bform div button{flex:1;min-height:48px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;font-weight:600}#bform div .main{flex:1.6;background:var(--ink);color:#fff}
+.log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.m{max-width:86%;align-self:flex-start;background:#fff;border-radius:4px 14px 14px 14px;padding:8px 12px;white-space:pre-line;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:#cfe0ff;border-radius:14px 4px 14px 14px}
+.m.day{align-self:center;background:none;color:var(--soft);font-size:14px;font-weight:600;padding:6px 0 0}
+.q{display:flex;flex-wrap:wrap;gap:7px;padding:4px 12px 10px}.q button{border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:22px;padding:8px 14px;min-height:42px;font-weight:600;line-height:1.2}
+.phone form{display:flex;gap:8px;padding:10px;background:#d8deeb}.phone input{flex:1;height:44px;border:0;border-radius:22px;padding:0 16px;font-size:16px;background:#fff}.phone form button{border:0;border-radius:22px;background:var(--blue);color:#fff;font-weight:600;padding:0 16px}
+.desk{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0f265920;overflow:hidden;display:flex;flex-direction:column}
+.who{display:flex;border-bottom:1px solid var(--line)}.who button{flex:1;border:0;background:none;padding:14px 8px;font-weight:600;color:var(--soft);border-bottom:4px solid transparent}.who button[aria-pressed=true]{color:var(--blue);border-color:var(--red)}
+.pane{padding:16px 20px 20px;flex:1}
+.pane h2{font-size:21px;line-height:1.3;margin-bottom:8px}.pane h3{font-size:17px;margin:20px 0 6px}
+.row{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row time{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.row b{display:block;font-weight:600;line-height:1.3}.row small{font-size:14px;color:var(--soft)}
+.row em{font-style:normal;font-size:14px;font-weight:600;color:var(--soft);text-align:right}.row em.good{color:#0b6b3f}.row em.bad{color:var(--red)}
+.row.you{background:#eaf0ff;margin:0 -20px;padding:12px 20px}
+.act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}.act button,.pick button{border:1.5px solid var(--ink);background:#fff;border-radius:6px;padding:8px 14px;min-height:44px;font-weight:600}.act button.main{background:var(--ink);color:#fff}
+.call{background:#ffeae5;border-radius:8px;padding:10px 14px;margin-top:8px;display:flex;gap:12px;align-items:center;justify-content:space-between}.call button{flex:none;border:0;border-radius:6px;background:var(--red);color:#fff;font-weight:600;padding:8px 14px;min-height:44px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.eg{background:#fff3d1;border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.fact{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;padding:6px 0;border-top:1px solid var(--line)}
+.fact span{color:var(--soft)}.fact b{font-weight:600}
+.note{background:#eef1f8;border-radius:8px;padding:10px 14px;margin:8px 0}
+.go{margin-top:18px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 14px}.big dt{font-size:15px;line-height:1.3;color:var(--soft)}.big dd{font-size:40px;line-height:1.1;font-weight:700;color:var(--blue)}
+.bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 32px;gap:10px;align-items:center;padding:6px 0;line-height:1.3}.bar i{display:block;height:16px;background:var(--blue);border-radius:2px}.bar.r i{background:var(--red)}.bar b{text-align:right}
+.small{font-size:14px;color:var(--soft);margin-top:10px}
+.safe{background:var(--deep);color:#fff;margin-top:48px;padding:40px 0}.safe .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 56px}.safe h2{font-size:32px;line-height:1.12}.safe li{padding:11px 0;border-top:1px solid #ffffff40}.safe a{display:inline-block;margin-top:18px;background:var(--sun);color:var(--ink);font-weight:600;text-decoration:none;border-radius:6px;padding:12px 18px;text-align:center}.ways{display:flex;gap:0 12px;flex-wrap:wrap}.live{background:#eaf0ff;border-radius:8px;padding:12px 14px;margin:0 0 12px}.live p{font-size:18px;font-weight:600;line-height:1.3}.live .act{padding-top:10px}.row s{color:var(--soft);font-weight:400;display:block;font-size:14px}
+footer{padding:16px 0 28px;color:var(--soft);font-size:14px}
+@media(max-width:860px){.top{padding:14px 0 128px}.body{margin-top:-116px}.two{display:block}[data-p]:not(.on){display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:10px}.tabs button{border:0;background:none;border-radius:6px;min-height:44px;font-weight:600}.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}.tabs .new::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-left:7px}
+.time{margin-bottom:10px;padding-left:12px;gap:10px}.time b{font-size:17px}.time button{padding:8px 12px;max-width:46%;line-height:1.2}
+.phone{border:0;border-radius:12px;height:min(600px,calc(100dvh - 40px));box-shadow:0 0 0 1px var(--line)}.safe .in{grid-template-columns:minmax(0,1fr)}.set form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pane{padding:14px 14px 18px}.row.you{margin:0 -14px;padding:12px 14px}.row{grid-template-columns:70px minmax(0,1fr) auto;gap:4px 8px}.head p{font-size:16px}.head .tag{font-size:13px}.safe .ways{flex-direction:column}}
+</style></head><body>
+<header class="top"><div class="in head"><div><h1 id="title"></h1><p>Be the patient on the phone. See what your clinic sees at the same moment.</p><p class="tag" id="tag"></p></div>
+<details class="set" id="set"><summary>Set it for your clinic</summary><form id="setform"><label>Clinic name<input id="fname" maxlength="40" autocomplete="off"></label><label>Type<select id="ftype"></select></label><label>Patient's language<select id="flang"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option></select></label></form></details></div></header>
+<main><div class="in body">
+<div class="time"><p aria-live="polite"><b id="now"></b><span id="hint"></span></p><button type="button" id="next"></button></div>
+<div class="tabs" role="group" aria-label="Choose a screen"><button type="button" id="t0">Patient's phone</button><button type="button" id="t1">Clinic's screen</button></div>
+<div class="two">
+<section data-p class="on" aria-label="Patient's phone"><div class="phone"><div class="ph"><div><b id="pname"></b><span>Sample chat, nothing is sent</span></div><button type="button" id="reset">Start again</button></div><div class="log" id="log" role="log" tabindex="0" aria-label="Messages"></div><div class="q" id="quick"></div><form id="say"><input id="msg" maxlength="140" autocomplete="off" aria-label="Type as the patient" placeholder="Type as the patient"><button>Send</button></form></div></section>
+<section data-p class="desk" aria-label="Clinic's screen"><div class="who" id="who" role="group" aria-label="Who is looking"></div><div class="pane" id="pane"></div></section>
+</div></div>
+<section class="safe"><div class="in"><h2>Your doctors and staff stay in charge</h2><div><ul>
+<li>The chat gives no medical advice. Medical questions go to your staff.</li>
+<li>Reminders show the clinic and time only, never the illness.</li>
+<li>Patients choose if they want messages, and can always ask for a person.</li>
+<li>The desk taps Next after each patient. That one tap keeps every number and time right.</li>
+<li>Phone calls still work. The desk adds those visits to the same list.</li>
+<li>Start with one part, such as reminders. Add more only if it helps.</li></ul>
+<div class="ways"><a href="https://wa.me/918250449320" target="_blank" rel="noopener">WhatsApp Sandip</a><a href="tel:+918250449320">Call +91 82504 49320</a></div></div></div></section></main>
+<footer><div class="in">Sample by Sandip Burnwal, Durgapur. All people, times and numbers here are made up. This sample gives fixed answers; a real one is set up with your own timings, doctors and rules.</div></footer>
+<dialog id="book" aria-labelledby="btitle"><form id="bform"><h2 id="btitle">Confirm the booking</h2>
+<label>Patient's name<input id="bname" maxlength="30" required autocomplete="off"></label>
+<label>Mobile number<input id="bphone" type="tel" inputmode="tel" maxlength="16" required autocomplete="off"><small>Filled in from the chat. Change it if needed.</small></label>
+<label id="bdocrow">Doctor<select id="bdoc"></select><small id="bhint"></small></label>
+<div class="duo"><label>Date<select id="bdate"></select></label><label>Time<select id="btime"></select></label></div>
+<label class="ck"><input type="checkbox" id="bcons"><span id="bto"></span></label>
+<p id="bsum" aria-live="polite"></p>
+<small>This is a sample. Nothing is sent or saved.</small>
+<div><button type="button" id="bno">Cancel</button><button class="main">Confirm booking</button></div></form></dialog>
+<script>
+{
+const $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const opts = new URLSearchParams(location.search); new URLSearchParams(location.hash.slice(1)).forEach((v, k) => opts.set(k, v));
+/* label, services, follow-up gap key, care key */
+const TYPES = {
+  general: ['General clinic', ['New patient', 'Follow-up visit', 'Health check-up'], 'm1', 'med'],
+  dental: ['Dental', ['Tooth pain', 'Cleaning', 'Braces check'], 'm6', 'dental'],
+  eye: ['Eye care', ['Eye test', 'Follow-up visit', 'Glasses or lenses'], 'y1', 'eye'],
+  nerve: ['Nerve (neurology)', ['New patient', 'Follow-up visit', 'Show my reports'], 'm1', 'med'],
+  lab: ['Diagnostics', ['Blood test', 'X-ray or scan', 'Home collection'], 'y1', 'lab'],
+  physio: ['Physiotherapy', ['First visit', 'Next session', 'Home visit'], 'w1', 'physio'],
+  bone: ['Bone and joint', ['New patient', 'Follow-up visit', 'Show my X-ray'], 'm1', 'med'],
+  skin: ['Skin and hair', ['New patient', 'Follow-up visit', 'Laser session'], 'm1', 'med'],
+  child: ['Child clinic', ['New patient', 'Follow-up visit', 'Vaccination'], 'm1', 'med'],
+  women: ['Women\'s clinic', ['New patient', 'Follow-up visit', 'Regular check-up'], 'm1', 'med'],
+};
+/* made-up people. The second one sits on fewer days. A diagnostic centre has no such choice. */
+const DOCS = {
+  general: [['Dr. A. Sen', 'General physician'], ['Dr. N. Gupta', 'Diabetes and BP']], dental: [['Dr. A. Sen', 'Dental surgeon'], ['Dr. N. Gupta', 'Braces']],
+  eye: [['Dr. A. Sen', 'Eye specialist'], ['Dr. N. Gupta', 'Retina']], nerve: [['Dr. A. Sen', 'Neurologist'], ['Dr. N. Gupta', 'Spine and nerve']], lab: [],
+  physio: [['A. Sen', 'Physiotherapist'], ['N. Gupta', 'Sports injury']], bone: [['Dr. A. Sen', 'Bone and joint'], ['Dr. N. Gupta', 'Spine']],
+  skin: [['Dr. A. Sen', 'Skin specialist'], ['Dr. N. Gupta', 'Hair and laser']], child: [['Dr. A. Sen', 'Child specialist'], ['Dr. N. Gupta', 'Newborn care']], women: [['Dr. A. Sen', 'Gynaecologist'], ['Dr. N. Gupta', 'Pregnancy care']],
+};
+const SITS = [[1, 2, 3, 4, 5, 6], [2, 4, 6]];
+const GAPS = { w1: ['1 week', 7], m1: ['1 month', 30], m6: ['6 months', 182], y1: ['1 year', 365] };
+const CARE = {
+  med: { en: 'Take your medicines only as written by the doctor. Do not stop them on your own. Bring your old reports next time.', bn: 'ডাক্তার যেমন লিখেছেন, সেভাবেই ওষুধ খান। নিজে থেকে বন্ধ করবেন না। পরের বার পুরনো রিপোর্ট সঙ্গে আনবেন।', hi: 'दवा डॉक्टर के लिखे अनुसार ही लें। अपने आप बंद न करें। अगली बार पुरानी रिपोर्ट साथ लाएँ।' },
+  dental: { en: 'Do not chew on the treated side until the numbness goes. Call us if you have any problem.', bn: 'অসাড় ভাব না কাটা পর্যন্ত ওই দিকে চিবোবেন না। কোনও সমস্যা হলে আমাদের ফোন করুন।', hi: 'सुन्नपन जाने तक उस तरफ से न चबाएँ। कोई परेशानी हो तो हमें फ़ोन करें।' },
+  eye: { en: 'Use the drops as the doctor wrote, and do not rub your eyes. Call us if you have any problem.', bn: 'ডাক্তার যেমন লিখেছেন, সেভাবে ড্রপ দিন। চোখ ঘষবেন না। কোনও সমস্যা হলে আমাদের ফোন করুন।', hi: 'ड्रॉप डॉक्टर के लिखे अनुसार डालें और आँखें न मलें। कोई परेशानी हो तो हमें फ़ोन करें।' },
+  physio: { en: 'Do the exercises shown to you today. Stop and call us if the pain increases.', bn: 'আজ যে ব্যায়াম দেখানো হয়েছে, সেগুলো করুন। ব্যথা বাড়লে থামুন এবং আমাদের ফোন করুন।', hi: 'आज सिखाए गए व्यायाम करें। दर्द बढ़े तो रुकें और हमें फ़ोन करें।' },
+  lab: { en: 'Your report is ready. You can collect it at the desk. Please show it to your doctor.', bn: 'আপনার রিপোর্ট তৈরি। ডেস্ক থেকে নিতে পারেন। রিপোর্টটি আপনার ডাক্তারকে দেখান।', hi: 'आपकी रिपोर्ट तैयार है। आप इसे डेस्क से ले सकते हैं। रिपोर्ट अपने डॉक्टर को दिखाएँ।' },
+};
+const TXT = {
+  en: { last: 'seen last time', check: 'Please check your booking:', sure: 'Confirm booking', edit: 'Change it', doc: 'Who would you like to see?', any: 'No preference', dr: 'With', wk: ['This week', 'Next week', (d) => 'From ' + d], full: 'full', turn: 'How many are before me?', ahead: (k, n, w, t) => `Number ${w} is with the doctor now. You are number ${t}, so ${k} ${k === 1 ? 'patient is' : 'patients are'} before you.\nPlease come around ${n}.`, near: (t) => `Your turn is near. You are number ${t}, and one patient is before you.\nPlease reach the clinic now.`, late: (m, n, t) => `We are running about ${m} minutes late today, sorry.\nPlease come around ${n} instead. You keep your number, ${t}.`, askday: 'On the day, ask here any time how many are before you.', callnow: 'Our staff will call you in a few minutes.', medday: 'I cannot give medical advice. I have asked our staff to call you in a few minutes.',
+    hi: (n) => `Hello, this is ${n}. How can we help?`, book: 'Book a visit', info: 'Timings', person: 'Talk to a person', what: 'What is the visit for?', day: 'Which day?', time: 'These times are free:', name: 'What is the patient\'s name?', ask: 'May we send reminders to this number?', yes: 'Yes, send them', no: 'No, thank you',
+    ok: (p, w, t) => `Done, ${p}. Your visit is on ${w}.\nYour number in the queue is ${t}.`, moved: (w, t) => `Changed. Your new time is ${w}.\nYour number in the queue is ${t}.`, timings: 'We are open Monday to Saturday, 10 am to 1 pm and 5 pm to 8 pm.', call: 'Our staff will call you when the clinic opens. For something urgent, please call the clinic now.', med: 'I cannot give medical advice. I have asked our staff to call you when the clinic opens.', sos: 'This may need help now. Please call 112 or go to the nearest hospital. Do not wait for a chat reply.', lost: 'I did not understand that. Please choose one:',
+    rem: (n, t) => `Reminder from ${n}: your visit is tomorrow at ${t}. Are you coming?`, come: 'Yes, I am coming', change: 'Change the time', cancel: 'I can\'t come', thanks: 'Thank you. See you tomorrow.', off: 'All right, your visit is cancelled. Write to us any time for a new one.', here: (t, k) => `Welcome. You are number ${t}. ` + (k < 1 ? 'You are next.' : k === 1 ? 'One patient is before you.' : `${k} patients are before you.`), miss: 'We missed you today. Would you like another time?', again: 'Give me a new time', later: 'Not now', fine: 'All right. Write to us any time.', due: (n) => `Hello from ${n}. It is time for your next visit. Shall we find a time?` },
+  bn: { last: 'আগেরবার দেখেছেন', check: 'বুকিংটা একবার দেখে নিন:', sure: 'বুকিং পাকা করুন', edit: 'বদলাব', doc: 'কাকে দেখাতে চান?', any: 'যে কেউ হলেই হবে', dr: 'দেখবেন', wk: ['এই সপ্তাহ', 'পরের সপ্তাহ', (d) => d + ' থেকে'], full: 'ভর্তি', turn: 'আমার আগে কতজন?', ahead: (k, n, w, t) => `এখন ${w} নম্বর রোগী ডাক্তারের কাছে। আপনার নম্বর ${t}, আপনার আগে আছেন ${k} জন।\n${n} নাগাদ আসুন।`, near: (t) => `আপনার পালা প্রায় এসে গেছে। আপনার নম্বর ${t}, আগে আর একজন আছেন।\nএখন ক্লিনিকে চলে আসুন।`, late: (m, n, t) => `আজ প্রায় ${m} মিনিট দেরি হচ্ছে, দুঃখিত।\n${n} নাগাদ আসুন। আপনার নম্বর ${t}-ই থাকছে।`, askday: 'আসার দিন আপনার আগে কতজন আছেন, এখানেই জেনে নিতে পারবেন।', callnow: 'আমাদের কর্মী কয়েক মিনিটের মধ্যে আপনাকে ফোন করবেন।', medday: 'আমি চিকিৎসার পরামর্শ দিতে পারি না। আমাদের কর্মী কয়েক মিনিটের মধ্যে আপনাকে ফোন করবেন।',
+    hi: (n) => `নমস্কার, ${n} থেকে বলছি। কীভাবে সাহায্য করতে পারি?`, book: 'সময় বুক করব', info: 'কখন খোলা', person: 'কারও সঙ্গে কথা বলব', what: 'কী দরকারে আসবেন?', day: 'কোন দিন আসবেন?', time: 'এই সময়গুলো খালি আছে:', name: 'রোগীর নাম কী?', ask: 'এই নম্বরে মনে করিয়ে দেওয়ার বার্তা পাঠাতে পারি?', yes: 'হ্যাঁ, পাঠান', no: 'না, দরকার নেই',
+    ok: (p, w, t) => `হয়ে গেছে, ${p}। আপনার আসার সময় ${w}।\nলাইনে আপনার নম্বর ${t}।`, moved: (w, t) => `বদলে দিয়েছি। নতুন সময় ${w}।\nলাইনে আপনার নম্বর ${t}।`, timings: 'সোম থেকে শনি খোলা: সকাল ১০টা থেকে ১টা, বিকেল ৫টা থেকে রাত ৮টা।', call: 'ক্লিনিক খুললে আমাদের কর্মী আপনাকে ফোন করবেন। জরুরি হলে এখনই ক্লিনিকে ফোন করুন।', med: 'আমি চিকিৎসার পরামর্শ দিতে পারি না। ক্লিনিক খুললে আমাদের কর্মী আপনাকে ফোন করবেন।', sos: 'এখনই সাহায্য লাগতে পারে। ১১২ নম্বরে ফোন করুন বা কাছের হাসপাতালে যান। চ্যাটের উত্তরের জন্য অপেক্ষা করবেন না।', lost: 'বুঝতে পারিনি। একটি বেছে নিন:',
+    rem: (n, t) => `${n} থেকে মনে করিয়ে দিচ্ছি: আগামীকাল ${t} সময়ে আপনার আসার কথা। আসছেন তো?`, come: 'হ্যাঁ, আসছি', change: 'সময় বদলাব', cancel: 'আসতে পারব না', thanks: 'ধন্যবাদ। কাল দেখা হবে।', off: 'ঠিক আছে, বুকিং বাতিল করেছি। নতুন সময় লাগলে লিখবেন।', here: (t, k) => `স্বাগতম। আপনার নম্বর ${t}। ` + (k < 1 ? 'এবার আপনার পালা।' : `আপনার আগে ${k} জন আছেন।`), miss: 'আজ আপনি আসতে পারেননি। অন্য একটি সময় দেব?', again: 'নতুন সময় দিন', later: 'এখন না', fine: 'ঠিক আছে। দরকার হলে লিখবেন।', due: (n) => `${n} থেকে নমস্কার। আপনার আবার দেখানোর সময় হয়েছে। একটি সময় ঠিক করে দেব?` },
+  hi: { last: 'पिछली बार देखा था', check: 'अपनी बुकिंग एक बार देख लें:', sure: 'बुकिंग पक्की करें', edit: 'बदलना है', doc: 'किसे दिखाना है?', any: 'कोई भी चलेगा', dr: 'देखेंगे', wk: ['इस हफ़्ते', 'अगले हफ़्ते', (d) => d + ' से'], full: 'भरा हुआ', turn: 'मुझसे पहले कितने हैं?', ahead: (k, n, w, t) => `अभी नंबर ${w} डॉक्टर के पास हैं। आपका नंबर ${t} है, आपसे पहले ${k} मरीज़ हैं।\nकृपया ${n} के आसपास आएँ।`, near: (t) => `आपकी बारी आने वाली है। आपका नंबर ${t} है, आपसे पहले एक मरीज़ हैं।\nकृपया अभी क्लिनिक पहुँचें।`, late: (m, n, t) => `आज लगभग ${m} मिनट की देरी है, माफ़ कीजिए।\nकृपया ${n} के आसपास आएँ। आपका नंबर ${t} ही रहेगा।`, askday: 'आने वाले दिन आपसे पहले कितने मरीज़ हैं, यहीं पूछ सकते हैं।', callnow: 'हमारे कर्मचारी कुछ मिनटों में आपको फ़ोन करेंगे।', medday: 'यहाँ इलाज की सलाह नहीं दी जा सकती। हमारे कर्मचारी कुछ मिनटों में आपको फ़ोन करेंगे।',
+    hi: (n) => `नमस्ते, ${n} से। हम कैसे मदद करें?`, book: 'समय बुक करना है', info: 'खुलने का समय', person: 'किसी से बात करनी है', what: 'किसलिए आना है?', day: 'किस दिन आएँगे?', time: 'ये समय खाली हैं:', name: 'मरीज़ का नाम क्या है?', ask: 'क्या इस नंबर पर याद दिलाने के संदेश भेजें?', yes: 'हाँ, भेजें', no: 'नहीं, ज़रूरत नहीं',
+    ok: (p, w, t) => `हो गया, ${p}। आपका समय: ${w}।\nआपका नंबर ${t} है।`, moved: (w, t) => `बदल दिया। नया समय: ${w}।\nआपका नंबर ${t} है।`, timings: 'सोमवार से शनिवार खुला है: सुबह 10 से 1 और शाम 5 से 8 बजे।', call: 'क्लिनिक खुलने पर हमारे कर्मचारी आपको फ़ोन करेंगे। ज़रूरी हो तो अभी क्लिनिक में फ़ोन करें।', med: 'यहाँ इलाज की सलाह नहीं दी जा सकती। क्लिनिक खुलने पर हमारे कर्मचारी आपको फ़ोन करेंगे।', sos: 'अभी मदद की ज़रूरत हो सकती है। 112 पर फ़ोन करें या पास के अस्पताल जाएँ। चैट के जवाब का इंतज़ार न करें।', lost: 'समझ नहीं आया। इनमें से चुनें:',
+    rem: (n, t) => `${n} से याद दिला रहे हैं: कल ${t} पर आपका समय है। आप आ रहे हैं?`, come: 'हाँ, आएँगे', change: 'समय बदलना है', cancel: 'नहीं आ पाएँगे', thanks: 'धन्यवाद। कल मिलते हैं।', off: 'ठीक है, बुकिंग रद्द कर दी। नया समय चाहिए तो लिखें।', here: (t, k) => `स्वागत है। आपका नंबर ${t} है। ` + (k < 1 ? 'अब आपकी बारी है।' : `आपसे पहले ${k} मरीज़ हैं।`), miss: 'आज आप नहीं आ पाए। दूसरा समय दें?', again: 'नया समय दें', later: 'अभी नहीं', fine: 'ठीक है। ज़रूरत हो तो लिखें।', due: (n) => `${n} से नमस्ते। आपके फिर से दिखाने का समय हो गया है। एक समय तय करें?` },
+};
+
+/* opening hours taken from the clinic's own website (checked 30 Dec 2026) */
+const HOURS = [[/aarogyam/i, { en: 'We are open Monday to Saturday, 10 am to 8:30 pm, and Sunday, 10 am to 6 pm.', bn: 'সোম থেকে শনি খোলা: সকাল ১০টা থেকে রাত ৮:৩০। রবিবার সকাল ১০টা থেকে সন্ধ্যা ৬টা।', hi: 'सोमवार से शनिवार सुबह 10 से रात 8:30 और रविवार सुबह 10 से शाम 6 बजे तक खुला है।' }, 'sunday']];
+const LATE = 40;
+const SOS = /chest pain|stroke|unconscious|faint|heavy bleed|can'?t breathe|breathless|seizure|fits|paraly|sudden weak|one side|বুকে ব্যথা|অজ্ঞান|স্ট্রোক|খিঁচুনি|শ্বাসকষ্ট|অবশ|सीने में दर्द|बेहोश|स्ट्रोक|दौरा|साँस|लकवा/i;
+const MED = /pain|medicine|tablet|dose|fever|swell|bleed|side effect|report|headache|dizz|numb|ব্যথা|ওষুধ|জ্বর|রিপোর্ট|মাথা|दर्द|दवा|बुखार|रिपोर्ट|चक्कर/i;
+const TURN = /ahead|before me|turn|number|queue|how long|how many|wait|late|when|কতজন|কত|নম্বর|পালা|দেরি|कितन|नंबर|बारी|देर|कब/i;
+const OTHERS = [['10:00 am', 'Anil Ghosh', 'Phone'], ['10:30 am', 'Salma Khatun', 'Chat'], ['11:00 am', 'Mohan Prasad', 'Desk'], ['12:00 pm', 'Kavita Singh', 'Chat'], ['5:30 pm', 'Bimal Roy', 'Phone'], ['6:30 pm', 'Tapasi Mondal', 'Chat']];
+/* a women's clinic gets women's names */
+const WNAMES = { 'Anil Ghosh': 'Anita Ghosh', 'Mohan Prasad': 'Meena Prasad', 'Bimal Roy': 'Bimala Roy' };
+const others = () => OTHERS.map((o) => ({ time: o[0], name: (type === 'women' && WNAMES[o[1]]) || o[1], by: o[2] }));
+const FREE = ['11:30 am', '12:30 pm', '5:00 pm', '6:00 pm', '7:00 pm'];
+const mins = (t) => { const [, h, m, p] = t.match(/(\d+):(\d+) (\w+)/); return (h % 12 + (p === 'pm' ? 12 : 0)) * 60 + +m; };
+const plus = (t, m) => { const x = mins(t) + m, h = Math.floor(x / 60); return `${h % 12 || 12}:${String(x % 60).padStart(2, '0')} ${h >= 12 ? 'pm' : 'am'}`; };
+/* free dates: up to three weeks, counted from the day the story has reached */
+const team = () => /^dr\b/i.test(name) ? [] : DOCS[type];
+const sunday = () => !!(HOURS.find((h) => h[0].test(name)) || [])[2];
+const sits = (k, d) => (SITS[k].includes(d.getDay()) || (k === 0 && d.getDay() === 0 && sunday())) && (d.getDate() * 2 + k * 3) % 5 !== 3;
+const whoOn = (d) => { const t = team(); if (!t.length) return sits(0, d) ? 0 : -1; return (S.b.want >= 0 ? [S.b.want] : [0, 1]).find((k) => sits(k, d)) ?? -1; };
+const opens = (d) => { const ks = team().length ? (S.b.want >= 0 ? [S.b.want] : [0, 1]) : [0]; return ks.some((k) => SITS[k].includes(d.getDay())) || (ks.includes(0) && d.getDay() === 0 && sunday()); };
+const weeks = () => { const out = [], base = S.base || new Date(), mon = (base.getDay() + 6) % 7; for (let n = 1; n <= 35; n++) { const d = new Date(base); d.setDate(d.getDate() + n); if (!opens(d)) continue; const w = Math.floor((mon + n) / 7); (out[w] = out[w] || []).push({ d, free: whoOn(d) >= 0 }); } return out.map((x, w) => ({ w, dates: x })).filter((x) => x.dates && x.dates.some((y) => y.free)).slice(0, 3); };
+const days = () => weeks().flatMap((w) => w.dates.filter((x) => x.free).map((x) => x.d));
+const setDay = (d) => { S.b.day = d; S.b.doc = team().length ? team()[whoOn(d)][0] : ''; };
+const same = (a, b) => a && b && a.toDateString() === b.toDateString();
+const times = () => FREE.filter((f, i) => !(f === S.b.old && same(S.b.day, S.b.oldDay)) && !(S.b.day.getDay() === 0 && mins(f) >= 1080) && (i === 0 || (S.b.day.getDate() + i) % 4 !== 0));
+
+let name, type, lang, S, tab = "desk", open = 0;
+const T = () => TXT[lang], svc = () => TYPES[type][1], gap = () => GAPS[S.gap][0];
+const dayText = (d, l = lang) => d.toLocaleDateString({ en: 'en-IN', bn: 'bn-IN', hi: 'hi-IN' }[l], { weekday: 'long', day: 'numeric', month: 'long' });
+const shortDay = (d) => d.toLocaleDateString({ en: 'en-IN', bn: 'bn-IN', hi: 'hi-IN' }[lang], { weekday: 'short', day: 'numeric', month: 'short' });
+const when = () => dayText(S.b.day) + ', ' + S.b.time;
+const queueNo = () => OTHERS.filter((o) => mins(o[0]) < mins(S.b.time)).length + 1;
+const before = () => queueNo() - S.at, comeAt = () => plus(S.b.time, S.late);
+const hours = () => (HOURS.find((h) => h[0].test(name)) || [0, { [lang]: T().timings }])[1][lang];
+
+/* phone */
+const bubble = (t, c = '') => { const d = document.createElement('div'); d.className = 'm ' + c; d.textContent = t; $('log').append(d); $('log').scrollTop = 1e6; };
+const say = (t, list = [], step = 'menu') => { bubble(t); choices(list, step); if (open) $('t0').classList.add('new'); };
+const choices = (list, step, tabs = []) => { S.step = step; S.list = list; S.tabs = tabs; const q = $('quick'); q.textContent = ''; q.classList.toggle('dates', tabs.length > 0); if (tabs.length) { const w = document.createElement('div'); w.className = 'wk'; tabs.forEach(([label, fn, on]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', on); b.onclick = fn; w.append(b); }); q.append(w); } list.forEach(([label, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (!fn) { b.disabled = true; q.append(b); return; } b.onclick = () => { bubble(label, 'me'); fn(); draw(); }; q.append(b); }); $('log').scrollTop = 1e6; };
+const menu = (t) => say(t, [[T().book, askWhat], [T().info, () => menu(hours())], [T().person, () => { task('A patient asked to talk to a person'); menu(T().call); }]]);
+const task = (t) => { S.tasks.push(t); if (!open) $('t1').classList.add('new'); };
+/* visit day: the patient asks, the clinic's list answers */
+const dayList = () => [[T().turn, tellTurn], [T().person, () => { task('A patient asked to talk to a person'); say(T().callnow, dayList(), 'day'); }]];
+const tellTurn = () => { S.asked = true; say(before() > 1 ? T().ahead(before(), comeAt(), S.at, queueNo()) : S.b.status === 'arrived' ? T().here(queueNo(), 1) : T().near(queueNo()), dayList(), 'day'); };
+/* a message from the clinic: only if the patient agreed to messages */
+const send = (t, list, instead) => { if (S.b.consent) say(t, list); else { S.stage === 'visit' ? choices(dayList(), 'day') : choices([], 'quiet'); if (instead) task(instead); } };
+const askWhat = () => say(T().what, svc().map((s) => [s, () => { S.b.svc = s; askDoc(); }]));
+const known = () => S.seen || S.b.svc !== svc()[0];
+const askDoc = () => { if (!team().length) { S.b.want = -1; return askDay(); } say(T().doc, [...team().map(([n, what], k) => [n, what, k]).sort((x, y) => known() ? (y[2] === S.last) - (x[2] === S.last) : 0).map(([n, what, k]) => [`${n}, ${what}${known() && k === S.last ? ` (${T().last})` : ''}`, () => { S.b.want = k; askDay(); }]), [T().any, () => { S.b.want = -1; askDay(); }]]); };
+const askDay = () => { bubble(T().day); if (open) $('t0').classList.add('new'); showWeek(0); };
+const showWeek = (i) => { const ws = weeks(); choices(ws[i].dates.map(({ d, free }) => free ? [shortDay(d), () => { setDay(d); askTime(); }] : [`${shortDay(d)} (${T().full})`]), 'date', ws.map((x, k) => [x.w < 2 ? T().wk[x.w] : T().wk[2](shortDay(x.dates[0].d).replace(/^[^,\s]+,?\s*/, '')), () => showWeek(k), k === i])); };
+const askTime = () => say(T().time, times().map((f) => [f, () => { S.b.time = f; S.b.name ? askSure() : askName(); }]));
+const askName = () => say(T().name, [], 'name');
+const gotName = (n) => { S.b.name = n; say(T().ask + '\n' + S.phone, [[T().yes, () => { S.b.consent = true; askSure(); }], [T().no, () => { S.b.consent = false; askSure(); }]]); };
+const askSure = () => say([T().check, S.b.name, S.phone, when(), S.b.doc].filter(Boolean).join('\n'), [[T().sure, saved], [T().edit, askDay]], 'sure');
+const saved = () => { const first = !S.ever; S.ever = true; S.b.status = 'booked'; S.stage = 'now'; S.b.old = ''; tab = 'desk'; menu((first || S.fresh ? T().ok(S.b.name, when(), queueNo()) : T().moved(when(), queueNo())) + (S.b.doc ? `\n${T().dr}: ${S.b.doc}` : '') + '\n' + T().askday); S.fresh = false; if (!open) $('t1').classList.add('new'); };
+const rebook = () => { S.b.old = S.b.time; S.b.oldDay = S.b.day; S.b.status = ''; askDay(); };
+$('say').onsubmit = (e) => { e.preventDefault(); const t = $('msg').value.trim(); if (!t) return; $('msg').value = ''; bubble(t, 'me');
+  const low = t.toLowerCase(), can = S.list.filter((l) => l[1]), part = can.filter(([l]) => l.toLowerCase().includes(low)), hit = can.find(([l]) => l.toLowerCase() === low) || (t.length > 2 && part.length === 1 && part[0]), wk = S.tabs.find(([l]) => l.toLowerCase() === low);
+  if (SOS.test(t)) { task(`${S.b.name || 'A patient'} wrote about something urgent`); $('quick').textContent = ''; bubble(T().sos); choices(S.list, S.step, S.tabs); if (open) $('t0').classList.add('new'); }
+  else if (hit) hit[1]();
+  else if (wk) wk[1]();
+  else if (S.stage === 'visit' && /expected|confirmed|arrived/.test(S.b.status) && TURN.test(t)) tellTurn();
+  else if (S.step === 'name') gotName(t.slice(0, 30));
+  else if (S.step === 'date') { bubble(T().lost); choices(S.list, S.step, S.tabs); }
+  else if (MED.test(t)) { task(`${S.b.name || 'A patient'} has a medical question`); say(S.stage === 'visit' ? T().medday : T().med, S.list, S.step); }
+  else if (S.step === 'menu' && /book|appoint|visit|doctor|বুক|ডাক্তার|बुक|डॉक्टर/i.test(t) && !S.b.status) askWhat();
+  else S.list.length ? say(T().lost, S.list, S.step) : menu(T().lost);
+  draw(); };
+
+/* the popup behind "Book for me": booked only after Confirm */
+let P;
+const opt = (list, on) => list.map((t, i) => `<option value="${i}"${i === on ? ' selected' : ''}>${esc(t)}</option>`).join('');
+/* the date and time lists read S.b, so the popup works on a copy and puts the real one back */
+const withP = (fn) => { const keep = S.b; S.b = P; const r = fn(); S.b = keep; return r; };
+const fillDates = () => withP(() => { P.dates = days(); $('bdate').innerHTML = opt(P.dates.map((d) => dayText(d, 'en')), 0); setDay(P.dates[0]); });
+const fillTimes = () => withP(() => { P.times = times(); $('btime').innerHTML = opt(P.times, 0); P.time = P.times[0]; });
+const enDay = (d) => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+const number = () => { const d = $('bphone').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''); return /^[6-9]\d{9}$/.test(d) ? d.slice(0, 5) + ' ' + d.slice(5) : ''; };
+const tellNo = () => { $('bto').textContent = number() ? 'Send reminders to ' + number() : 'Send reminders to this number'; $('bphone').setCustomValidity(number() ? '' : 'Please enter a 10-digit mobile number'); };
+const tellBook = () => { tellNo(); if (team().length) { const was = S.seen || P.svc !== svc()[0]; $('bhint').textContent = (was && P.want === S.last ? 'Seen last time. ' : '') + 'Next free day: ' + enDay(P.dates[0]) + '.' + (was && P.want !== S.last ? ' Last time: ' + team()[S.last][0] + '.' : ''); } $('bsum').textContent = `${P.doc ? P.doc + ', ' : ''}${dayText(P.day, 'en')}, ${P.time}`; };
+const openBook = () => { P = { ...S.b, svc: S.b.svc || svc()[type === 'lab' ? 0 : 1], want: !team().length ? -1 : S.stage === 'follow' ? S.last : S.b.want ?? S.last }; $('bphone').value = S.phone; if (P.consent === undefined) P.consent = true;
+  $('bname').value = P.name || 'Rina Das'; $('bdocrow').hidden = !team().length; $('bdoc').innerHTML = opt([...team().map(([n, w]) => `${n}, ${w}`), 'No preference'], P.want < 0 ? team().length : P.want); fillDates(); fillTimes(); tellBook(); $('bcons').checked = P.consent; $('book').showModal(); };
+$('bdoc').onchange = () => { const k = +$('bdoc').value; P.want = k < team().length ? k : -1; fillDates(); fillTimes(); tellBook(); };
+$('bdate').onchange = () => { withP(() => setDay(P.dates[+$('bdate').value])); fillTimes(); tellBook(); };
+$('btime').onchange = () => { P.time = P.times[+$('btime').value]; tellBook(); };
+$('bphone').oninput = tellNo;
+$('bno').onclick = () => $('book').close();
+$('bform').onsubmit = (e) => { e.preventDefault(); const n = $('bname').value.trim(); if (!n) { $('bname').value = ''; $('bname').reportValidity(); return; }
+  S.phone = number() || S.phone; const first = !S.ever, { dates, times: list, ...rest } = P; S.b = { ...rest, name: n, consent: $('bcons').checked }; if (first) S.fresh = true; $('book').close();
+  [first && T().book, first && S.b.svc, S.b.doc, shortDay(S.b.day) + ', ' + S.b.time, first && n, T().sure].filter(Boolean).forEach((t) => bubble(t, 'me')); saved(); draw(); };
+
+/* moving through time */
+const stamp = (t) => bubble(t, 'day');
+const steps = {
+  sample() { openBook(); },
+  eve() { S.stage = 'eve'; S.base = new Date(S.b.day); S.base.setDate(S.base.getDate() - 1); stamp('The evening before, 6 pm'); send(T().rem(name, S.b.time), [[T().come, () => { S.b.status = 'confirmed'; menu(T().thanks); }], [T().change, rebook], [T().cancel, () => { S.b.status = 'cancelled'; menu(T().off); }]], `Call ${S.b.name} about tomorrow's visit (chose no messages)`); tab = 'desk'; },
+  visit() { S.stage = 'visit'; S.base = new Date(S.b.day); if (S.b.status === 'booked') S.b.status = 'expected'; S.at = 1; S.late = 0; S.asked = false; stamp('Visit day, 10 am'); choices(dayList(), 'day'); tab = 'desk'; },
+  ask() { bubble(T().turn, 'me'); tellTurn(); },
+  late() { S.late = LATE; send(T().late(LATE, comeAt(), queueNo()), dayList(), `Tell ${S.b.name} to come at ${comeAt()} (chose no messages)`); tab = 'desk'; },
+  next() { S.at++; if (before() === 1 && S.b.status !== 'arrived') send(T().near(queueNo()), dayList(), `Tell ${S.b.name} the turn is near`); tab = 'desk'; },
+  skip() { S.at = queueNo() - 2; steps.next(); },
+  arrive() { S.b.status = 'arrived'; send(T().here(queueNo(), before()), dayList()); tab = 'doctor'; },
+  miss() { S.b.status = 'missed'; send(T().miss, [[T().again, rebook], [T().later, () => menu(T().fine)]], `Call ${S.b.name}, who missed the visit`); },
+  finish() { S.b.status = 'seen'; S.seen = true; S.last = Math.max(0, team().findIndex((x) => x[0] === S.b.doc)); S.stage = 'done'; S.at = queueNo(); $('quick').textContent = ''; send(CARE[TYPES[type][3]][lang], [], 'Give the printed sheet to ' + S.b.name); },
+  follow() { S.stage = 'follow'; S.base = new Date(S.b.day); S.base.setDate(S.base.getDate() + GAPS[S.gap][1]); stamp(gap() + ' later'); send(T().due(name), [[T().book, () => { S.fresh = true; S.b.back = true; S.b.status = ''; askWhat(); }], [T().later, () => menu(T().fine)]], `Call ${S.b.name}: next visit is due`); tab = 'owner'; },
+};
+const state = () => { const b = S.b.status, p = S.b.name;
+  if (!b) return [S.stage === 'follow' || S.ever ? 'Choosing a new time' : 'Tonight, 10 pm. The clinic is closed.', 'A patient can still book. Tap an answer on the phone.', S.ever ? 'Pick a time for the patient' : 'Book for me', openBook];
+  if (b === 'cancelled') return ['Visit cancelled', 'That time is free again for another patient.', 'Start again', start];
+  if (S.stage === 'now') return ['Booked, and already on your screen', 'Nobody picked up a phone.', 'Go to the evening before', steps.eve];
+  if (S.stage === 'eve') return ['The evening before, 6 pm', S.b.consent ? 'A reminder went out by itself. Answer it on the phone.' : 'This patient said no to messages, so the desk gets a call to make.', 'Go to the visit day', steps.visit];
+  if (S.stage === 'visit' && b === 'arrived') return ['Visit day, with the doctor', 'The doctor sets the next visit on the clinic\'s screen.', 'Finish the visit', steps.finish];
+  if (S.stage === 'visit' && b === 'missed') return ['Visit day, patient did not come', S.b.consent ? 'A kind message went out. Pick an answer on the phone.' : 'The desk gets a call to make.', 'Pick a new time', () => { bubble(T().again, 'me'); rebook(); }];
+  if (S.stage === 'visit' && !S.asked && before() > 1) return ['Visit day, 10 am', `${p} is still at home and wants to know the turn.`, 'Ask how many are before', steps.ask];
+  if (S.stage === 'visit' && !S.late && before() > 1) return ['The doctor is held up', 'One tap on the clinic\'s screen tells every waiting patient.', `Send "${LATE} minutes late"`, steps.late];
+  if (S.stage === 'visit' && before() > 1) return ['The queue is moving', `The desk taps Next after each patient. ${p} waits at home.`, 'Go to when the turn is near', steps.skip];
+  if (S.stage === 'visit') return ['The turn is near', S.b.consent ? `${p} got a message to come now.` : 'The desk gets a call to make.', 'The patient comes', steps.arrive];
+  if (S.stage === 'done') return ['After the visit', type === 'lab' ? 'The report message is on the phone.' : 'The doctor\'s instructions are on the phone.', `Go to ${gap()} later`, steps.follow];
+  return [gap()[0].toUpperCase() + gap().slice(1) + ' later', 'The patient is called back without anyone checking a register.', 'Start again', start]; };
+
+/* clinic's screen */
+const LAB = { booked: 'Booked', confirmed: ['Coming', 'good'], cancelled: ['Cancelled', 'bad'], expected: 'Expected', arrived: ['Waiting', 'good'], missed: ['Did not come', 'bad'], seen: 'Seen' };
+const chip = (l) => Array.isArray(l) ? `<em class="${l[1]}">${l[0]}</em>` : `<em>${l}</em>`;
+const views = {
+  desk() { const b = S.b.status ? S.b : null, day = b ? b.day : days()[0], on = S.stage === 'visit' || S.stage === 'done' || S.stage === 'follow';
+    const list = others(); if (b) list.push({ time: b.time, name: b.name, by: 'Chat, ' + b.svc + ', ' + S.phone, me: true }); list.sort((x, y) => mins(x.time) - mins(y.time)); const at = list.findIndex((x) => x.me);
+    const nowOn = S.stage === 'visit' && b && b.status !== 'missed', cur = nowOn && list[S.at - 1];
+    return `<h2>${esc(dayText(day, 'en'))}</h2>` + (b && b.doc ? `<p class="small">List of ${esc(b.doc)}</p>` : '') + (nowOn ? `<div class="live"><p>Now with the doctor: number ${S.at}, ${esc(cur.name)}</p>${S.late ? `<span>Running ${S.late} minutes late. ${esc(S.b.consent ? 'Waiting patients have the new time.' : 'Waiting patients have the new time, except one to call.')}</span>` : ''}${before() > 1 ? `<div class="act"><button type="button" class="main" data-do="next">Next patient</button>${S.late ? '' : `<button type="button" data-do="late">Running ${LATE} minutes late</button>`}</div>` : ''}</div>` : '') + list.map((x, i) => { const l = x.me ? LAB[b.status] : on ? (i < S.at - 1 || (S.stage !== 'visit' && i < at + 1) ? 'Seen' : S.stage === 'visit' && i === S.at - 1 ? ['With doctor', 'good'] : 'Expected') : S.stage === 'eve' ? (i === 4 ? 'No reply yet' : ['Coming', 'good']) : 'Booked';
+      return `<div class="row${x.me ? ' you' : ''}"><time>${nowOn && S.late && i > S.at - 1 ? `<s>${x.time}</s>${plus(x.time, S.late)}` : x.time}</time><div><b>${i + 1}. ${esc(x.name)}</b><small>${esc(x.by)}</small></div>${chip(l)}${x.me && S.stage === 'visit' && /expected|confirmed/.test(b.status) ? '<div class="act"><button type="button" class="main" data-do="arrive">Patient came</button><button type="button" data-do="miss">Did not come</button></div>' : ''}</div>`; }).join('')
+      + (S.tasks.length ? '<h3>Please call</h3>' + S.tasks.map((t, i) => `<div class="call"><span>${esc(t)}<br><b>${S.phone}</b></span><button type="button" data-task="${i}">Done</button></div>`).join('') : ''); },
+  doctor() { const b = S.b; if (!/arrived|seen/.test(b.status || '')) return views.example();
+    const done = b.status === 'seen'; return `<h2>${esc(b.name)}</h2><p>${esc(b.svc)}, number ${queueNo()} today${b.doc ? ', with ' + esc(b.doc) : ''}</p><h3>${type === 'lab' ? 'Message when the report is approved' : 'Instructions for home'}</h3><p class="note">${esc(CARE[TYPES[type][3]].en)}</p><p class="small">Your own words, sent in the patient's language.</p><h3>${type === 'lab' ? 'Next check-up' : 'Come again after'}</h3><div class="pick">${Object.entries(GAPS).map(([k, g]) => `<button type="button" data-gap="${k}" aria-pressed="${S.gap === k}" ${done ? 'disabled' : ''}>${g[0]}</button>`).join('')}</div>${done ? `<p class="note">Done. ${b.consent ? 'Sent to the patient. ' : ''}Next visit is due in ${gap()}.</p>` : `<button type="button" class="go" data-do="finish">${type === 'lab' ? 'Approve and send' : 'Finish and send'}</button>`}`; },
+  /* before our patient comes in: a filled example, so the screen is never empty */
+  example() { const b = S.b, lab = type === 'lab', today = S.stage === 'visit', list = others(); if (b.status) list.push({ time: b.time, name: b.name, by: 'Chat', me: true });
+    list.sort((x, y) => mins(x.time) - mins(y.time)); list.forEach((x, i) => { x.no = i + 1; });
+    const cur = list[today ? S.at - 1 : 0], next = list.filter((x) => x.no > cur.no && !(x.me && /missed|cancelled/.test(b.status))).slice(0, 3), line = (k, v) => `<div class="fact"><span>${k}</span><b>${v}</b></div>`;
+    return `<p class="eg">Example with made-up patients. This is what you will see on a working day.${b.status && !/missed|cancelled/.test(b.status) ? ' ' + esc(b.name) + ' opens here after coming in.' : ''}</p><h2>${lab ? 'Report to approve' : 'With you now'}: ${cur.no}. ${esc(cur.name)}</h2>`
+      + line(lab ? 'Test' : 'Came for', esc(svc()[lab ? 0 : 1])) + line('Last visit', GAPS[TYPES[type][2]][0] + ' ago') + line('Booked by', cur.by) + line('Reminder', '"Yes, I am coming"')
+      + `<h3>${lab ? 'Message when the report is approved' : 'Instructions for home'}</h3><p class="note">${esc(CARE[TYPES[type][3]].en)}</p><p class="small">(Your own words. One tap sends them in the patient's language.)</p><h3>${lab ? 'Next check-up' : 'Come again after'}</h3><div class="pick">${Object.entries(GAPS).map(([k, g]) => `<button type="button" aria-pressed="${TYPES[type][2] === k}" disabled>${g[0]}</button>`).join('')}</div><p class="small">(You pick one. The patient gets a message when it is due.)</p><h3>Next in line</h3>`
+      + next.map((x) => `<div class="row"><time>${today && S.late ? plus(x.time, S.late) : x.time}</time><div><b>${x.no}. ${esc(x.name)}</b></div><em>Expected</em></div>`).join(''); },
+  owner() { const n = S.ever ? 1 : 0, back = S.b.back && S.b.status ? 1 : 0, chat = 27 + n + back, bars = [['Booked on chat', chat], ['Booked by phone', 25], ['Booked at the desk', 12], ['Did not come', 6 + (S.b.status === 'missed' ? 1 : 0), 1], ['Came back after a message', 4 + back]];
+    return `<h2>This week at a glance</h2><dl class="big"><div><dd>${64 + n + back}</dd><dt>visits booked</dt></div><div><dd>${14 + n}</dd><dt>booked while closed</dt></div><div><dd>${S.tasks.length + 2}</dd><dt>calls to make</dt></div></dl>` + bars.map(([t, v, r]) => `<div class="bar${r ? ' r' : ''}"><span>${t}</span><i style="width:${v / 32 * 100}%"></i><b>${v}</b></div>`).join('') + '<p class="small">Made-up numbers to show the screen. They are not a promise of results.</p>'; },
+};
+function draw() {
+  const [a, h, n, fn] = state(); $('now').textContent = a; $('hint').textContent = h; $('next').textContent = n; $('next').onclick = () => { fn(); draw(); };
+  $('who').innerHTML = [['desk', 'Front desk'], ['doctor', type === 'lab' ? 'Reports' : 'Doctor'], ['owner', 'Owner']].map(([k, l]) => `<button type="button" data-tab="${k}" aria-pressed="${tab === k}">${l}</button>`).join('');
+  $('pane').innerHTML = views[tab]();
+}
+document.querySelector('.desk').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.tab) tab = d.tab; if (d.do) steps[d.do](); if (d.gap) S.gap = d.gap; if (d.task) S.tasks.splice(+d.task, 1); draw(); };
+const show = (i) => { open = i; document.querySelectorAll('[data-p]').forEach((p, j) => p.classList.toggle('on', i === j)); [$('t0'), $('t1')].forEach((b, j) => { b.setAttribute('aria-pressed', i === j); if (i === j) b.classList.remove('new'); }); $('log').scrollTop = 1e6; };
+$('reset').onclick = start; $('t0').onclick = () => show(0); $('t1').onclick = () => show(1);
+function start() { if ($('book').open) $('book').close(); S = { phone: '98765 43210', last: 0, stage: 'now', at: 1, late: 0, b: {}, tasks: [], list: [], step: 'menu', gap: TYPES[type][2] }; tab = 'desk'; $('log').textContent = ''; $('title').textContent = name; document.title = 'Sample for ' + name; $('tag').textContent = `Sample made by Sandip Burnwal to show ${name === 'Your clinic' ? 'your clinic' : name}. It is not the clinic's real system.`; $('pname').textContent = name; $('t0').classList.remove('new'); $('t1').classList.remove('new'); menu(T().hi(name)); draw(); }
+$('ftype').innerHTML = Object.entries(TYPES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
+const read = () => { name = $('fname').value.trim() || 'Your clinic'; type = $('ftype').value; lang = $('flang').value; start(); };
+$('fname').value = (opts.get('name') || '').slice(0, 40); $('ftype').value = TYPES[opts.get('type')] ? opts.get('type') : 'general'; $('flang').value = TXT[opts.get('lang')] ? opts.get('lang') : 'en';
+$('set').open = !opts.get('name') && innerWidth > 860;
+$('setform').onchange = read; $('setform').onsubmit = (e) => { e.preventDefault(); $('fname').blur(); };
+show(0); read();
+}
+</script></body></html>
